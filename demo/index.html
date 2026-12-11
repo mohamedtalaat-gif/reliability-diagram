@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>reliability-diagram demo</title>
+<style>
+  body { margin: 0; padding: 2rem 1rem; background: #0f1826; color: #e1e8f2; font-family: system-ui, sans-serif; }
+  body.light { background: #f2f5f9; color: #0e1726; }
+  main { max-width: 52rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 0.3rem; } h2 { font-size: 1.1rem; margin: 2rem 0 0.3rem; }
+  p { color: #93a3ba; font-size: 0.95rem; line-height: 1.5; }
+  body.light p { color: #51627b; }
+  button { font: inherit; margin: 0.4rem 0 1rem; padding: 0.2rem 0.8rem; background: transparent; color: inherit; border: 1px solid #2b3d57; border-radius: 5px; cursor: pointer; }
+</style>
+<main>
+  <h1>reliability-diagram</h1>
+  <p>Two synthetic files, made by <code>scripts/make-demo.mjs</code> from a fixed seed; nothing in them was measured. The first holds the probabilities of a classifier that is too sure of itself, in three batches, the third of them made with a forecast that is right. The second holds the means and standard deviations of a committee for four rounds, with observed values that fall further from the mean than the standard deviation says. Choose a group, change the bins or the level, and see what the numbers say.</p>
+  <button id="theme" type="button">Light theme</button>
+  <h2>Probabilities</h2>
+  <reliability-diagram id="prob" src="probability.json"></reliability-diagram>
+  <h2>Normal forecasts</h2>
+  <reliability-diagram id="int" src="interval.json"></reliability-diagram>
+</main>
+<script type="module" src="../src/reliability-diagram.js"></script>
+<script type="module">
+  const els = [...document.querySelectorAll('reliability-diagram')];
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const light = document.body.classList.toggle('light');
+    for (const el of els) { if (light) el.setAttribute('theme', 'light'); else el.removeAttribute('theme'); }
+    e.target.textContent = light ? 'Dark theme' : 'Light theme';
+  });
+</script>

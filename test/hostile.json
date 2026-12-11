@@ -1,0 +1,1651 @@
+{
+ "about": "Each document must be refused whole, with a message that contains the text in expect. NaN and the infinities cannot be written in JSON, so they are given as the strings \"__NaN__\", \"__Infinity__\", \"__-Infinity__\" and turned back into numbers by the test.",
+ "documents": [
+  {
+   "name": "the file is null",
+   "value": null,
+   "expect": "the file must hold one object"
+  },
+  {
+   "name": "the file is a list",
+   "value": [],
+   "expect": "the file must hold one object"
+  },
+  {
+   "name": "the file is a string",
+   "value": "x",
+   "expect": "the file must hold one object"
+  },
+  {
+   "name": "the file is a number",
+   "value": 5,
+   "expect": "the file must hold one object"
+  },
+  {
+   "name": "the file is true",
+   "value": true,
+   "expect": "the file must hold one object"
+  },
+  {
+   "name": "no kind",
+   "value": {
+    "forecast": [
+     0.5
+    ],
+    "outcome": [
+     1
+    ]
+   },
+   "expect": "\"kind\" is missing; it must be one of"
+  },
+  {
+   "name": "kind with another name",
+   "value": {
+    "kind": "Probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "\"kind\" is wrong; it must be one of"
+  },
+  {
+   "name": "kind is a number",
+   "value": {
+    "kind": 1,
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "\"kind\" is wrong; it must be one of"
+  },
+  {
+   "name": "kind is a list",
+   "value": {
+    "kind": [
+     "probability"
+    ],
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "\"kind\" is wrong; it must be one of"
+  },
+  {
+   "name": "unknown field",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "extra": 1
+   },
+   "expect": "unknown field \"extra\""
+  },
+  {
+   "name": "__proto__ as a field",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.5
+    ],
+    "outcome": [
+     1
+    ],
+    "__proto__": {
+     "x": 1
+    }
+   },
+   "expect": "unknown field \"__proto__\""
+  },
+  {
+   "name": "a field of the other kind in a probability file",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "mean": [
+     0,
+     0,
+     0
+    ]
+   },
+   "expect": "\"mean\" belongs to kind \"interval\""
+  },
+  {
+   "name": "a field of the other kind in an interval file",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "forecast": [
+     0.1,
+     0.2,
+     0.3
+    ]
+   },
+   "expect": "\"forecast\" belongs to kind \"probability\""
+  },
+  {
+   "name": "event in an interval file",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "event": "x"
+   },
+   "expect": "\"event\" belongs to kind \"probability\""
+  },
+  {
+   "name": "unit in a probability file",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "unit": "x"
+   },
+   "expect": "\"unit\" belongs to kind \"interval\""
+  },
+  {
+   "name": "forecast missing",
+   "value": {
+    "kind": "probability",
+    "outcome": [
+     1
+    ]
+   },
+   "expect": "\"forecast\" must be a list"
+  },
+  {
+   "name": "outcome missing",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.5
+    ]
+   },
+   "expect": "\"outcome\" must be a list"
+  },
+  {
+   "name": "forecast is a string",
+   "value": {
+    "kind": "probability",
+    "forecast": "0.2,0.8,0.5",
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "\"forecast\" must be a list"
+  },
+  {
+   "name": "forecast is an object",
+   "value": {
+    "kind": "probability",
+    "forecast": {
+     "0": 0.2
+    },
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "\"forecast\" must be a list"
+  },
+  {
+   "name": "mean missing",
+   "value": {
+    "kind": "interval",
+    "sd": [
+     1
+    ],
+    "observed": [
+     0
+    ]
+   },
+   "expect": "\"mean\" must be a list"
+  },
+  {
+   "name": "sd missing",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0
+    ],
+    "observed": [
+     0
+    ]
+   },
+   "expect": "\"sd\" must be a list"
+  },
+  {
+   "name": "observed missing",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0
+    ],
+    "sd": [
+     1
+    ]
+   },
+   "expect": "\"observed\" must be a list"
+  },
+  {
+   "name": "empty lists",
+   "value": {
+    "kind": "probability",
+    "forecast": [],
+    "outcome": []
+   },
+   "expect": "\"forecast\" is empty"
+  },
+  {
+   "name": "empty interval lists",
+   "value": {
+    "kind": "interval",
+    "mean": [],
+    "sd": [],
+    "observed": []
+   },
+   "expect": "\"mean\" is empty"
+  },
+  {
+   "name": "outcome shorter than forecast",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1
+    ]
+   },
+   "expect": "\"outcome\" has 2 entries and \"forecast\" has 3"
+  },
+  {
+   "name": "sd longer than mean",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "\"sd\" has 4 entries and \"mean\" has 3"
+  },
+  {
+   "name": "observed shorter than mean",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     1
+    ]
+   },
+   "expect": "\"observed\" has 1 entries and \"mean\" has 3"
+  },
+  {
+   "name": "forecast above 1",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     1.5,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[1] is 1.5, outside 0 to 1"
+  },
+  {
+   "name": "forecast below 0",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     -0.1,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] is -0.1, outside 0 to 1"
+  },
+  {
+   "name": "forecast as text",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     "0.5"
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[2] must be a number from 0 to 1, not \"0.5\""
+  },
+  {
+   "name": "forecast null",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     null,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not null"
+  },
+  {
+   "name": "forecast NaN",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     "__NaN__",
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not NaN"
+  },
+  {
+   "name": "forecast Infinity",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     "__Infinity__",
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not Infinity"
+  },
+  {
+   "name": "forecast a list",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     [
+      0.5
+     ],
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not a list"
+  },
+  {
+   "name": "forecast an object",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     {
+      "v": 0.5
+     },
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not an object"
+  },
+  {
+   "name": "forecast true",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     true,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": "forecast[0] must be a number from 0 to 1, not true"
+  },
+  {
+   "name": "outcome 2",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     2,
+     1,
+     1
+    ]
+   },
+   "expect": "outcome[0] must be 0 or 1"
+  },
+  {
+   "name": "outcome 0.5",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     0.5,
+     1
+    ]
+   },
+   "expect": "outcome[1] must be 0 or 1"
+  },
+  {
+   "name": "outcome as text",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     "1",
+     1
+    ]
+   },
+   "expect": "outcome[1] must be 0 or 1 (as numbers), not \"1\""
+  },
+  {
+   "name": "outcome true",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     true,
+     1
+    ]
+   },
+   "expect": "outcome[1] must be 0 or 1 (as numbers), not true"
+  },
+  {
+   "name": "outcome null",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     null
+    ]
+   },
+   "expect": "outcome[2] must be 0 or 1 (as numbers), not null"
+  },
+  {
+   "name": "outcome -0 is allowed elsewhere but -1 is not",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     -1
+    ]
+   },
+   "expect": "outcome[2] must be 0 or 1"
+  },
+  {
+   "name": "mean text",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     "0",
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "mean[0] must be a finite number, not \"0\""
+  },
+  {
+   "name": "mean null",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     null,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "mean[1] must be a finite number, not null"
+  },
+  {
+   "name": "mean NaN",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     "__NaN__",
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "mean[1] must be a finite number, not NaN"
+  },
+  {
+   "name": "mean -Infinity",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     "__-Infinity__",
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "mean[1] must be a finite number, not -Infinity"
+  },
+  {
+   "name": "mean beyond the size limit",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     10000000000
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "mean[2] is larger than 1000000000 in size"
+  },
+  {
+   "name": "observed text",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     "0.1",
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "observed[0] must be a finite number, not \"0.1\""
+  },
+  {
+   "name": "observed Infinity",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     "__Infinity__",
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "observed[0] must be a finite number, not Infinity"
+  },
+  {
+   "name": "observed beyond the size limit",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     -2000000000,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "observed[0] is larger than 1000000000 in size"
+  },
+  {
+   "name": "sd zero",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     0,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[0] is 0; a standard deviation must be above 0"
+  },
+  {
+   "name": "sd negative",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     -1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[1] is -1; a standard deviation must be above 0"
+  },
+  {
+   "name": "sd text",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     "1",
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[1] must be a number above 0, not \"1\""
+  },
+  {
+   "name": "sd NaN",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     "__NaN__",
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[1] must be a number above 0, not NaN"
+  },
+  {
+   "name": "sd null",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     null
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[2] must be a number above 0, not null"
+  },
+  {
+   "name": "sd beyond the size limit",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1000000000000
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[2] is larger than 1000000000 in size"
+  },
+  {
+   "name": "an error that is more than 1e150 standard deviations",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0
+    ],
+    "sd": [
+     1e-300
+    ],
+    "observed": [
+     1
+    ]
+   },
+   "expect": "more than 1e150 times the standard deviation"
+  },
+  {
+   "name": "negative zero sd",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     0,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ]
+   },
+   "expect": "sd[0] is 0; a standard deviation must be above 0"
+  },
+  {
+   "name": "title a number",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "title": 5
+   },
+   "expect": "title must be text, not 5"
+  },
+  {
+   "name": "title empty",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "title": ""
+   },
+   "expect": "title cannot be empty"
+  },
+  {
+   "name": "title with a control character",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "title": "a\u0000b"
+   },
+   "expect": "title contains a control character"
+  },
+  {
+   "name": "title with a newline",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "title": "a\nb"
+   },
+   "expect": "title contains a control character"
+  },
+  {
+   "name": "title too long",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "expect": "title is longer than 200 characters"
+  },
+  {
+   "name": "event a list",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "event": [
+     "a"
+    ]
+   },
+   "expect": "event must be text, not a list"
+  },
+  {
+   "name": "event empty",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "event": ""
+   },
+   "expect": "event cannot be empty"
+  },
+  {
+   "name": "event with DEL",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "event": "ab"
+   },
+   "expect": "event contains a control character"
+  },
+  {
+   "name": "unit with spaces at its ends",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "unit": " log10 "
+   },
+   "expect": "unit has spaces at its ends"
+  },
+  {
+   "name": "unit empty",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "unit": ""
+   },
+   "expect": "unit cannot be empty"
+  },
+  {
+   "name": "unit an object",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "unit": {}
+   },
+   "expect": "unit must be text, not an object"
+  },
+  {
+   "name": "group a list",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "expect": "\"group\" must be an object"
+  },
+  {
+   "name": "group a string",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": "round"
+   },
+   "expect": "\"group\" must be an object"
+  },
+  {
+   "name": "group without values",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "label": "round"
+    }
+   },
+   "expect": "group.values must be a list"
+  },
+  {
+   "name": "group values too short",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      "b"
+     ]
+    }
+   },
+   "expect": "group.values has 2 entries and there are 3 forecasts"
+  },
+  {
+   "name": "group values too long",
+   "value": {
+    "kind": "interval",
+    "mean": [
+     0,
+     1,
+     2
+    ],
+    "sd": [
+     1,
+     1,
+     1
+    ],
+    "observed": [
+     0.1,
+     1.2,
+     1.9
+    ],
+    "group": {
+     "values": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   "expect": "group.values has 4 entries and there are 3 forecasts"
+  },
+  {
+   "name": "group value a number",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      1,
+      "c"
+     ]
+    }
+   },
+   "expect": "group.values[1] must be text, not 1"
+  },
+  {
+   "name": "group value null",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      null,
+      "c"
+     ]
+    }
+   },
+   "expect": "group.values[1] must be text, not null"
+  },
+  {
+   "name": "group value empty",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      "",
+      "c"
+     ]
+    }
+   },
+   "expect": "group.values[1] cannot be empty"
+  },
+  {
+   "name": "group value with spaces at its ends",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      " b",
+      "c"
+     ]
+    }
+   },
+   "expect": "group.values[1] has spaces at its ends"
+  },
+  {
+   "name": "group value with a control character",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      "b\tc",
+      "c"
+     ]
+    }
+   },
+   "expect": "group.values[1] contains a control character"
+  },
+  {
+   "name": "group label a number",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "label": 3,
+     "values": [
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   },
+   "expect": "group label must be text, not 3"
+  },
+  {
+   "name": "group label empty",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "label": "",
+     "values": [
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   },
+   "expect": "group label cannot be empty"
+  },
+  {
+   "name": "unknown field in group",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.2,
+     0.8,
+     0.5
+    ],
+    "outcome": [
+     0,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "a",
+      "b",
+      "c"
+     ],
+     "colour": "red"
+    }
+   },
+   "expect": "group: unknown field \"colour\""
+  },
+  {
+   "name": "more than 30 groups",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "outcome": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "group": {
+     "values": [
+      "g0",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7",
+      "g8",
+      "g9",
+      "g10",
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g16",
+      "g17",
+      "g18",
+      "g19",
+      "g20",
+      "g21",
+      "g22",
+      "g23",
+      "g24",
+      "g25",
+      "g26",
+      "g27",
+      "g28",
+      "g29",
+      "g30"
+     ]
+    }
+   },
+   "expect": "more than 30 groups (31)"
+  },
+  {
+   "name": "many bad entries are summarised",
+   "value": {
+    "kind": "probability",
+    "forecast": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "outcome": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "expect": "forecast: 7 more entries with problems"
+  }
+ ]
+}
