@@ -18,7 +18,7 @@
 
 import { sha256 } from './sha256.js';
 
-export const VERSION = '1.0.0'; // the same as package.json; a test keeps the two equal
+export const VERSION = '1.0.1'; // the same as package.json; a test keeps the two equal
 
 // What a file may hold. Larger files are refused, not cut.
 export const LIMITS = Object.freeze({ points: 200000, groups: 30, chars: 200, maxAbs: 1e9, problems: 100, bins: 50, reps: 5000, bandPoints: 200, csvChars: 20e6 });
@@ -744,7 +744,7 @@ function canonical(x) {
 
 /**
  * The record of what is shown: a SHA-256 of the validated document as canonical JSON, the counts, and a SHA-256 of the rules
- * the page follows. Deterministic on purpose (no date, no machine). Throws a RangeError with the first problem when the
+ * the page follows. I left out the date and the machine on purpose. Throws a RangeError with the first problem when the
  * document is not valid.
  */
 export function provenance(doc) {
@@ -810,7 +810,7 @@ const cellNumber = (v, what, where) => {
  * A document from CSV text, with the columns named in `spec`:
  *   { kind: 'probability', forecast, outcome, group?, title?, event?, groupLabel? }
  *   { kind: 'interval', mean, sd, observed, group?, title?, unit?, groupLabel? }
- * No cell may be empty: a row with a missing value has to be dropped by you, since a forecast cannot be checked without
+ * No cell may be empty: a row with a missing value has to be dropped by the caller, since a forecast cannot be checked without
  * what happened. Returns a document ready for validateReliability, which does the checking of the values.
  */
 export function reliabilityFromCsv(text, spec) {

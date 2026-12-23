@@ -6,9 +6,9 @@ import { gzipSync } from 'node:zlib';
 import { LIMITS, rng, validateReliability, buildData, corp, binned, bandRunner, bandRun, coverageCurve, pit, intervalScores, leaveOneGroupOut, spreadErrorRunner, provenance } from '../src/core.js';
 import { probabilitySvg, calibrationSvg } from '../src/draw.js';
 
-// Budgets. Each is the value measured on 11 December 2026 plus a margin; a feature that needs more raises the number here
-// in the same change, so growth is a decision and not an accident. The timings are medians on an Apple laptop with Node 24.
-// source shipped to the page: 89,755 bytes (28,182 gzipped); demo data 41,023 bytes (7,577 gzipped)
+// Budgets. I measured each value on 11 December 2026 and added a margin. When a feature needs more, I raise the number here
+// in the same change, so growth is something I decide and not an accident. The timings are medians on an Apple laptop with Node 24.
+// source shipped to the page: 89,762 bytes (28,175 gzipped); demo data 41,023 bytes (7,577 gzipped)
 // a document at the limits (200,000 forecasts): check 30 ms, compile 5 ms, isotonic curve 40 ms, a draw of the test 3.5 ms,
 //   a resample of the spread-error bootstrap 80 ms, record 160 to 280 ms
 const BUDGET = { rawBytes: 95000, gzipBytes: 30000, demoRawBytes: 45000, demoGzipBytes: 8500, loadMs: 400, curveMs: 400, drawStepMs: 40, resampleMs: 400, logoMs: 400, recordMs: 3000, svgMs: 100 };

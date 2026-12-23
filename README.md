@@ -5,7 +5,7 @@ A web component that checks forecasts against what happened. It takes two kinds 
 ```html
 <reliability-diagram src="forecasts.json"></reliability-diagram>
 
-<script type="module" src="https://cdn.jsdelivr.net/gh/mohamedtalaat-gif/reliability-diagram@1.0.0/src/reliability-diagram.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/mohamedtalaat-gif/reliability-diagram@1.0.1/src/reliability-diagram.js"></script>
 ```
 
 The demo in `demo/` shows two synthetic files (see Data and credits). It must be served over HTTP, because modules and `fetch` do not work from `file://`:
@@ -126,7 +126,7 @@ el.record();                                         // the record of what is sh
 
 `set()` checks every value before it changes anything: a group that is not in the file, a `bins` outside 1 to 50, a `mode` that is neither, a `level` that is not one of the five, a `reps` outside 1 to 5000, a `seed` that is not a whole number in range or a setting it does not know raises a `RangeError` and leaves the view as it was.
 
-`src/core.js` holds the calculation without any DOM, so it runs in Node (`npm install github:mohamedtalaat-gif/reliability-diagram#1.0.0`):
+`src/core.js` holds the calculation without any DOM, so it runs in Node (`npm install github:mohamedtalaat-gif/reliability-diagram#1.0.1`):
 
 ```js
 import { validateReliability, buildData, corp, binned, bandRun, coverage, leaveOneGroupOut, spreadError } from 'reliability-diagram/core';
@@ -159,10 +159,10 @@ if (ok) {
 - **Seeded fuzz.** 400 random probability sets and 400 random interval sets (ties, one value, only 0 and 1, huge and tiny scales, errors of 50 sd) go through every calculation and the drawing, and every result is finite and equal to a count done directly. 1,500 random score lists give the conformal quantile that counting names. Random garbage never makes the validator or the CSV reader throw anything but a `RangeError`. The seeds are fixed, so a failure repeats.
 - **Resampling by an independent copy.** The p-value and the band of the test, and the percentile interval of the spread bootstrap, are recomputed in the test from the stated procedure with the seeded generator, and must equal the page's.
 - **The drawing** is plain functions from numbers to SVG text (`src/draw.js`): tests check that no number that is not finite reaches the drawing, that every point is inside the plot area, that the whiskers run from the lower to the upper Wilson end, that each bin dot sits at its mean forecast and observed share, that the band is one closed shape, and that the bars of the histogram fill the plot.
-- **Budgets.** The code shipped to the page is 89,755 bytes (28,182 gzipped) and a test fails above 95,000 (30,000 gzipped); the demo data have their own limits. A file at the limits (200,000 forecasts) is checked, compiled, fitted, drawn and given a resample within stated times (on the machine that wrote them, about 22 ms to check and compile, 39 ms for the curve and the bins and 72 ms for one resample of the spread bootstrap). Nothing is loaded from another origin and nothing is stored: a test finds no remote import, `fetch`, script, storage, cookie or beacon in the code.
+- **Budgets.** The code shipped to the page is 89,762 bytes (28,175 gzipped) and a test fails above 95,000 (30,000 gzipped); the demo data have their own limits. A file at the limits (200,000 forecasts) is checked, compiled, fitted, drawn and given a resample within stated times (on the machine that wrote them, about 22 ms to check and compile, 39 ms for the curve and the bins and 72 ms for one resample of the spread bootstrap). Nothing is loaded from another origin and nothing is stored: a test finds no remote import, `fetch`, script, storage, cookie or beacon in the code.
 - **Faults.** To see whether the tests would notice a mistake, I changed the code in 76 ways by hand (a boundary of the forecast check, the interpolation and the position of the percentile, the cut position of equal-count bins, a one-sided band, the last point of a resample never drawn, the edge of the conformal correction, a padded number refused, a whisker of no length, a band that is not closed, the width of a bar, and others) and ran the tests on each copy. Each of the 76 was caught.
 
-The one thing none of this decides is whether your forecasts are good. The tests show that the page computes what it says it computes, from the numbers in the file.
+I do not test whether the forecasts are good. The tests show that the page computes what it says it computes, from the numbers in the file.
 
 ## Data and credits
 

@@ -7,8 +7,8 @@
  *
  *   node scripts/check-test-count.mjs [folder] [--min N]    folder defaults to ./test
  *
- * --min N is a floor: fewer than N tests is a failure, so a test cannot disappear unnoticed. Raise it when tests are added;
- * lowering it is a decision to make in the open.
+ * --min N is a floor: fewer than N tests is a failure, so a test cannot disappear unnoticed. I raise it when I add tests,
+ * and I do not lower it without saying why in the commit message.
  */
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';

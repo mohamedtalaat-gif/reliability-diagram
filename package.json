@@ -1,6 +1,6 @@
 {
   "name": "reliability-diagram",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A web component that checks forecasts against what happened: a reliability diagram of probabilities with an exact split of the Brier score and a test of calibration, and a calibration curve of interval forecasts with coverage, spread, scores and a leave-one-group-out conformal correction.",
   "type": "module",
   "main": "src/reliability-diagram.js",
